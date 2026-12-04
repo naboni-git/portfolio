@@ -10,7 +10,9 @@ window.__CERT={
   "c-08": "images/certs/c-08.jpg",
   "c-09": "images/certs/c-09.jpg",
   "c-10": "images/certs/c-10.jpg",
-  "slip": "images/certs/slip.jpg"
+  "slip": "images/certs/slip.jpg",
+  "aau-web": "images/certs/aau-web-dev.png",
+  "aau-ds": "images/certs/aau-data-ai-ml.png"
 };
 
 (function(){
@@ -57,8 +59,8 @@ window.__CERT={
   /* skills */
   var skills=[
     ['Penetration testing','sec'],['Malware analysis','sec'],['Red/Blue teaming','sec'],['CTF competitions','sec'],['TryHackMe labs','sec'],['INSA training','sec'],
-    ['JavaScript','web'],['React.js','web'],['Next.js','web'],['Node.js','web'],['PostgreSQL','web'],['MongoDB','web'],
-    ['C++','cs'],['Object-Oriented Programming','cs'],['Data Structures & Algorithms','cs'],['Git / GitHub','cs']
+    ['JavaScript','web'],['React.js','web'],['Next.js','web'],['Node.js','web'],['PostgreSQL','web'],['MongoDB','web'],['Web Development','web'],
+    ['C++','cs'],['Object-Oriented Programming','cs'],['Data Structures & Algorithms','cs'],['Git / GitHub','cs'],['Data Science','cs'],['AI / Machine Learning','cs']
   ];
   var box=document.getElementById('skillbox');
   skills.forEach(function(s){var d=document.createElement('span');d.className='skill';d.dataset.g=s[1];d.textContent=s[0];box.appendChild(d)});
@@ -71,15 +73,16 @@ window.__CERT={
   /* terminal */
   var out=document.getElementById('out'),ti=document.getElementById('ti'),hints=document.getElementById('hints');
   var C={
-    help:'Commands: whoami, creator, score, skills, education, achievements, languages, contact, clear',
+    help:'Commands: whoami, creator, score, projects, skills, education, achievements, languages, contact, clear',
     whoami:'Naboni Abrham. Computer Science student at Addis Ababa University, passionate about cybersecurity. Addis Ababa, Ethiopia.',
-    score:'ESSLCE entrance exam: 550.00 / 600 (91.7%). English 94, SAT 78, Maths 95, Physics 95, Chemistry 95, Biology 93.',
-    skills:'Cyber: pentesting, malware analysis, Red/Blue teaming, CTFs, TryHackMe\nWeb: JavaScript, React.js, Next.js, Node.js, PostgreSQL, MongoDB\nCS: C++, OOP, Data Structures & Algorithms, Git/GitHub',
-    education:'2025-2029  BSc Computer Science, Addis Ababa University\nHigh School Diploma, ODA Special Boarding School. 4.0 GPA, Rank 1 with Distinction.',
+    score:'ESSLCE entrance exam: 550 / 600 (91.7%). English 94, SAT 78, Maths 95, Physics 95, Chemistry 95, Biology 93.',
+    projects:'ARBR, Attack-Resistant Backup and Recovery System (team project). I built the Cyber Resilience Decision Engine: it chooses Allow, Alert, Protect, Isolate or Recover, with policies, data models and audit logging. All 35 unit tests pass.\nCode: github.com/total64/attack-resistant-backup-recovery',
+    skills:'Cyber: pentesting, malware analysis, Red/Blue teaming, CTFs, TryHackMe\nWeb: JavaScript, React.js, Next.js, Node.js, PostgreSQL, MongoDB, Web Development\nCS: C++, OOP, Data Structures & Algorithms, Git/GitHub, Data Science, AI/ML',
+    education:'2025-2029  BSc Computer Science, Addis Ababa University (in progress)\nHigh School Diploma, ODA Special Boarding School (graduated). 4.0 GPA, Rank 1 with Distinction.',
     achievements:'Top 5 National Winner and National Tax & Customs Ambassador (#1 in three rounds out of 243 schools)\nWon Round 1 of The Great Debate, then judged Round 2\n12-week STEMpower electronics and programming program\n45-day National Youth Service training',
     creator:'Content creator on TikTok (@naboniya, 4K+ followers) inspiring high schoolers and other students to achieve. Also on Instagram, X, YouTube and Facebook as @naboniya.',
     languages:'English (Advanced), Amharic (Native), Oromo (Native)',
-    contact:'naboniabrham1999@gmail.com | +251 985 851 691 | @naboniya on TikTok, Instagram, X, YouTube, Facebook | linkedin.com/in/naboni-abrham-code | github.com/naboni-git'
+    contact:'naboniabreham2020@gmail.com | +251 985 851 691 | @naboniya on TikTok, Instagram, X, YouTube, Facebook | linkedin.com/in/naboni-abrham-code | github.com/naboni-git'
   };
   function line(txt,cls){var d=document.createElement('div');if(cls)d.className=cls;d.textContent=txt;out.appendChild(d)}
   function run(cmd){
@@ -90,12 +93,12 @@ window.__CERT={
     out.scrollTop=out.scrollHeight;
   }
   line('Welcome. Type help to see what I can tell you.','ok');
-  ['help','whoami','creator','score','skills','contact'].forEach(function(c){
+  ['help','whoami','creator','score','projects','skills','contact'].forEach(function(c){
     var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){run(c)});hints.appendChild(b)});
   document.getElementById('tf').addEventListener('submit',function(e){e.preventDefault();run(ti.value);ti.value=''});
 
   /* certificates */
-  var CERTS=[['slip','ESSLCE result: subject scores, 550.00 / 600'],['c-10','Grade 12 National Examination pass certificate, ODA'],['c-02','Top 5 National Quiz certificate, Customs Commission and Ministry of Revenues'],['c-07','Education Festival certificate, Oromia Education Bureau'],['c-04','Certificate of Excellence: English Club, The Great Debate'],['c-05','Certificate of Excellence: mini-media, ODA Boarding School'],['c-03','Certificate of Participation: Mini Media Club'],['c-06','Nationwide Maths Competition certificate'],['c-08','Nationwide Maths Competition certificate (A+)'],['c-01','STEMpower Ethiopia recommendation letter, Foka STEM Center'],['c-09','Skills for Safety certificate, Voice of HERs']];
+  var CERTS=[['aau-web','Website Development Bootcamp, AAU Tech Club (Mar to May 2026)'],['aau-ds','Data Science and AI/ML Bootcamp, AAU Tech Club (Mar to May 2026)'],['slip','ESSLCE result: subject scores, 550 / 600'],['c-10','Grade 12 National Examination pass certificate, ODA'],['c-02','Top 5 National Quiz certificate, Customs Commission and Ministry of Revenues'],['c-07','Education Festival certificate, Oromia Education Bureau'],['c-04','Certificate of Excellence: English Club, The Great Debate'],['c-05','Certificate of Excellence: mini-media, ODA Boarding School'],['c-03','Certificate of Participation: Mini Media Club'],['c-06','Nationwide Maths Competition certificate'],['c-08','Nationwide Maths Competition certificate (A+)'],['c-01','STEMpower Ethiopia recommendation letter, Foka STEM Center'],['c-09','Skills for Safety certificate, Voice of HERs']];
   var gal=document.getElementById('gal');
   CERTS.forEach(function(c){
     var b=document.createElement('button');b.type='button';
